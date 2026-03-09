@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base resets ─────────────────────────────────────────────────────────── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply font-sans text-brand-black bg-white;
+  }
+
+  /* Reduced motion — disable all CSS transitions/animations */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Focus ring — visible for keyboard users */
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-brand-yellow;
+  }
+
+  /* Typography scale */
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+/* ── Utility helpers ─────────────────────────────────────────────────────── */
+@layer utilities {
+  .section-pad {
+    @apply py-16 lg:py-24;
+  }
+
+  .container-inner {
+    @apply mx-auto max-w-7xl px-6 lg:px-12;
+  }
+}
