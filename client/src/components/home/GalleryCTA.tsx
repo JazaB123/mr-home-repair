@@ -11,16 +11,21 @@ export function GalleryCTA() {
           whileInView="animate"
           viewport={{ once: true, amount: 0.4 }}
           variants={fadeUp}
-          className="flex flex-col items-center gap-8 text-center sm:flex-row sm:justify-between sm:text-left"
+          className="flex flex-col items-center gap-10 text-center sm:flex-row sm:justify-between sm:text-left"
         >
-          <p className="font-display text-2xl font-bold text-white md:text-3xl">
-            Take a look at our work and see for yourself!
-          </p>
+          <div>
+            <p className="mb-3 font-sans text-xs font-medium uppercase tracking-[0.2em] text-brand-yellow">
+              Our Portfolio
+            </p>
+            <p className="font-display text-4xl font-light italic text-white md:text-5xl">
+              Take a look at our work
+            </p>
+          </div>
           <Link
             to="/gallery"
-            className="shrink-0 bg-brand-yellow px-8 py-4 font-display font-semibold text-black transition-colors hover:bg-brand-yellow-dark"
+            className="shrink-0 border border-white/30 px-8 py-4 font-sans text-xs font-medium uppercase tracking-[0.15em] text-white transition-all hover:border-brand-yellow hover:text-brand-yellow"
           >
-            Gallery
+            View Gallery
           </Link>
         </motion.div>
       </div>

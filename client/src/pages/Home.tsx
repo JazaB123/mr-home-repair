@@ -1,10 +1,7 @@
 import { Helmet } from 'react-helmet-async';
 import { HeroSlider } from '@/components/home/HeroSlider';
-import { MarqueeTicker } from '@/components/home/MarqueeTicker';
 import { WhyChooseUs } from '@/components/home/WhyChooseUs';
-import { StatsCounter } from '@/components/home/StatsCounter';
-import { TrustBadges } from '@/components/home/TrustBadges';
-import { WhatWeDo } from '@/components/home/WhatWeDo';
+import { ServicesShowcase } from '@/components/home/ServicesShowcase';
 import { GalleryCTA } from '@/components/home/GalleryCTA';
 import { ReviewsSlider } from '@/components/home/ReviewsSlider';
 
@@ -20,11 +17,8 @@ export function Home() {
       </Helmet>
 
       <HeroSlider />
-      <MarqueeTicker />
       <WhyChooseUs />
-      <StatsCounter />
-      <TrustBadges />
-      <WhatWeDo />
+      <ServicesShowcase />
       <GalleryCTA />
       <ReviewsSlider />
     </>

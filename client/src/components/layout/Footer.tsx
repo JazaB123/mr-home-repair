@@ -19,9 +19,11 @@ export function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="flex flex-col gap-4">
-            <p className="font-display text-xl font-bold uppercase tracking-widest text-white">
-              Mr Home <span className="text-brand-yellow">Repair</span>
-            </p>
+            <img
+              src={IMAGES.logoTransparentWhite}
+              alt="Mr Home Repair"
+              className="h-20 w-auto object-contain object-left"
+            />
             <p className="text-sm leading-relaxed text-white/70">
               Family-run construction specialists based in Bramley, Johannesburg. Quality
               guaranteed — done right the first time.

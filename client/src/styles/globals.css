@@ -39,7 +39,7 @@
 
   /* Typography scale */
   h1, h2, h3, h4 {
-    @apply font-display;
+    @apply font-display font-light tracking-wide;
   }
 
   img {

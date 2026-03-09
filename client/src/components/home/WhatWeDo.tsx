@@ -9,6 +9,7 @@ export function WhatWeDo() {
     <section className="bg-brand-gray py-20 lg:py-28" aria-labelledby="what-we-do-heading">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <SectionHeading
+          eyebrow="Our Services"
           title="What We Do"
           subtitle="Based in Bramley, we service the northern suburbs of Johannesburg"
         />

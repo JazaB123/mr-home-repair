@@ -81,7 +81,7 @@ export function GetAQuote() {
       <PageHero
         title="Get A Quote"
         subtitle="Share your idea and let's get the job done right!"
-        backgroundImage={IMAGES.services[2]}
+        backgroundImage="/images/thumb-exterior.jpg"
       />
 
       {/* Form */}

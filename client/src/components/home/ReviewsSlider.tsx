@@ -65,9 +65,9 @@ export function ReviewsSlider() {
   useEffect(() => () => tlRef.current?.kill(), []);
 
   return (
-    <section className="bg-brand-gray py-20 lg:py-28" aria-label="Client reviews">
+    <section className="bg-white py-20 lg:py-28" aria-label="Client reviews">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
-        <SectionHeading title="What Our Clients Say" />
+        <SectionHeading eyebrow="Testimonials" title="What Our Clients Say" />
 
         <div className="relative mt-12 overflow-hidden">
           {/* Cards — CSS grid stack so the tallest card sizes the container */}
@@ -80,13 +80,14 @@ export function ReviewsSlider() {
                 className="col-start-1 row-start-1"
                 style={{ opacity: i === 0 ? 1 : 0 }}
               >
-                <div className="mx-auto max-w-3xl rounded-lg bg-white p-8 shadow-md">
-                  <QuoteIcon className="mb-4 h-8 w-8 text-brand-yellow/40" />
-                  <blockquote className="text-base leading-relaxed text-brand-gray-mid md:text-lg">
+                <div className="mx-auto max-w-3xl border border-brand-gray px-10 py-12">
+                  <QuoteIcon className="mb-6 h-7 w-7 text-brand-yellow/50" />
+                  <blockquote className="font-display text-xl font-light italic leading-relaxed text-brand-black md:text-2xl">
                     {review.content}
                   </blockquote>
-                  <footer className="mt-6 font-display font-semibold text-brand-black">
-                    — {review.author}
+                  <div className="mt-8 h-px w-10 bg-brand-yellow" />
+                  <footer className="mt-4 font-sans text-xs font-medium uppercase tracking-[0.2em] text-brand-gray-mid">
+                    {review.author}
                   </footer>
                 </div>
               </div>

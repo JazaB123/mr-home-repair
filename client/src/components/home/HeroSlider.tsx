@@ -98,7 +98,7 @@ export function HeroSlider() {
     <section
       aria-label="Hero image slider"
       aria-roledescription="carousel"
-      className="relative h-[90vh] min-h-[560px] overflow-hidden bg-brand-black"
+      className="relative h-screen min-h-[600px] overflow-hidden bg-brand-black"
     >
       {/* OGL particle background */}
       <WebGLCanvas className="z-0" />
@@ -135,45 +135,32 @@ export function HeroSlider() {
           <div className="absolute inset-0 bg-black/55" />
 
           {/* Content */}
-          <div className="relative z-10 flex h-full items-center">
-            <div className="mx-auto max-w-7xl px-6 lg:px-12">
-              <div className="max-w-2xl">
-                <div className="mb-3 h-1 w-14 bg-brand-yellow" />
-                <h1 className="font-display text-4xl font-bold text-white md:text-5xl lg:text-6xl">
-                  {slide.heading}
-                </h1>
-                <p className="mt-4 text-lg text-white/80 md:text-xl">{slide.subheading}</p>
-                {slide.ctaLabel && slide.ctaPath && (
-                  <Link
-                    to={slide.ctaPath}
-                    className="mt-8 inline-flex items-center gap-2 bg-brand-yellow px-7 py-3.5 font-display font-semibold text-black transition-colors hover:bg-brand-yellow-dark"
-                  >
-                    {slide.ctaLabel}
-                    <ChevronRightIcon className="h-4 w-4" />
-                  </Link>
-                )}
-              </div>
+          <div className="relative z-10 flex h-full items-end">
+            <div className="mx-auto w-full max-w-7xl px-6 pb-28 lg:px-12">
+              <p className="mb-4 font-sans text-[11px] uppercase tracking-[0.25em] text-brand-yellow">
+                Quality Craftsmanship
+              </p>
+              <h1 className="font-display text-5xl font-light italic text-white md:text-6xl lg:text-7xl xl:text-8xl">
+                {slide.heading}
+              </h1>
+              <div className="mt-5 h-px w-14 bg-brand-yellow/60" />
+              <p className="mt-5 max-w-lg font-sans text-sm leading-relaxed text-white/60 md:text-base">
+                {slide.subheading}
+              </p>
+              {slide.ctaLabel && slide.ctaPath && (
+                <Link
+                  to={slide.ctaPath}
+                  className="mt-8 inline-flex items-center gap-3 border border-white/30 px-7 py-3.5 font-sans text-xs font-medium uppercase tracking-[0.15em] text-white transition-all hover:border-brand-yellow hover:text-brand-yellow"
+                >
+                  {slide.ctaLabel}
+                  <ChevronRightIcon className="h-3.5 w-3.5" />
+                </Link>
+              )}
             </div>
           </div>
         </div>
       ))}
 
-      {/* Scroll-down indicator */}
-      {!prefersReduced && (
-        <button
-          onClick={() => window.scrollTo({ top: window.innerHeight, behavior: 'smooth' })}
-          aria-label="Scroll down"
-          className="absolute bottom-20 right-8 z-20 flex flex-col items-center gap-1 text-white/50 transition-colors hover:text-brand-yellow lg:right-12"
-        >
-          <span className="font-display text-[10px] uppercase tracking-[0.2em]">Scroll</span>
-          <motion.div
-            animate={{ y: [0, 5, 0] }}
-            transition={{ repeat: Infinity, duration: 1.6, ease: 'easeInOut' }}
-          >
-            <ChevronDownIcon className="h-5 w-5" />
-          </motion.div>
-        </button>
-      )}
 
       {/* Controls */}
       <div className="absolute bottom-8 left-1/2 z-20 flex -translate-x-1/2 items-center gap-4">

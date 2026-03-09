@@ -8,23 +8,33 @@ interface TeamMemberCardProps {
 
 export function TeamMemberCard({ member }: TeamMemberCardProps) {
   return (
-    <motion.div
-      variants={staggerItem}
-      className="flex flex-col items-center gap-4 text-center"
-    >
-      <div className="h-36 w-36 overflow-hidden rounded-full border-4 border-brand-yellow shadow-md">
+    <motion.div variants={staggerItem} className="group">
+      {/* Photo with hover bio overlay */}
+      <div className="relative overflow-hidden aspect-[3/4]">
         <img
           src={member.imageUrl}
           alt={member.name}
-          className="h-full w-full object-cover object-top"
+          className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
           loading="lazy"
         />
+        {/* Bio overlay slides up on hover */}
+        <div className="absolute inset-0 flex flex-col justify-end bg-brand-black/85 p-6 translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0">
+          <div className="mb-3 h-px w-8 bg-brand-yellow/60" />
+          <p className="font-sans text-xs leading-relaxed text-white/75">
+            {member.description}
+          </p>
+        </div>
       </div>
-      <div>
-        <h3 className="font-display text-xl font-bold text-brand-black">{member.name}</h3>
-        <p className="text-sm font-medium text-brand-yellow">{member.role}</p>
+
+      {/* Name + role below photo */}
+      <div className="mt-5">
+        <h3 className="font-display text-xl font-light italic text-brand-black">
+          {member.name}
+        </h3>
+        <p className="mt-1 font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-brand-yellow">
+          {member.role}
+        </p>
       </div>
-      <p className="max-w-sm text-sm leading-relaxed text-brand-gray-mid">{member.description}</p>
     </motion.div>
   );
 }

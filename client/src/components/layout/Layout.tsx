@@ -19,7 +19,7 @@ export function Layout() {
           initial="initial"
           animate="animate"
           exit="exit"
-          className="flex-1 pt-[80px]" /* offset for fixed header */
+          className="flex-1"
         >
           <Outlet />
         </motion.main>

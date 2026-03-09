@@ -32,47 +32,36 @@ export function PageHero({ title, subtitle, backgroundImage, className }: PageHe
         </motion.div>
       )}
 
-      {/* Gradient overlays */}
-      <div className="absolute inset-0 bg-brand-black/75" />
-      <div className="absolute inset-0 bg-gradient-to-b from-brand-black/60 via-transparent to-brand-black/80" />
-
-      {/* Decorative yellow side accent */}
-      <motion.div
-        className="absolute left-0 top-0 h-full w-1 bg-brand-yellow"
-        initial={{ scaleY: 0, originY: 0 }}
-        animate={{ scaleY: 1 }}
-        transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-      />
+      {/* Gradient overlay */}
+      <div className="absolute inset-0 bg-black/60" />
 
       {/* Content */}
-      <div className="relative z-10 mx-auto max-w-4xl px-6 py-20 text-center">
+      <div className="relative z-10 mx-auto max-w-5xl px-6 py-24 text-center">
         {/* Breadcrumb */}
         <motion.div
-          className="mb-5 flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-widest"
-          initial={{ opacity: 0, y: -10 }}
+          className="mb-6 flex items-center justify-center gap-2 font-sans text-[11px] uppercase tracking-[0.2em] text-white/50"
+          initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
         >
-          <Link to="/" className="text-brand-yellow/70 transition-colors hover:text-brand-yellow">
-            Home
-          </Link>
-          <span className="text-white/30">/</span>
-          <span className="text-white/60">{title}</span>
+          <Link to="/" className="transition-colors hover:text-brand-yellow">Home</Link>
+          <span>/</span>
+          <span className="text-white/80">{title}</span>
         </motion.div>
 
         {/* Title */}
         <motion.h1
-          className="font-display text-4xl font-bold text-white md:text-5xl lg:text-6xl"
-          initial={{ opacity: 0, y: 24 }}
+          className="font-display text-5xl font-light italic text-white md:text-6xl lg:text-7xl"
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
         >
           {title}
         </motion.h1>
 
-        {/* Yellow underline accent */}
+        {/* Thin yellow line */}
         <motion.div
-          className="mx-auto mt-5 h-1 w-16 rounded-full bg-brand-yellow"
+          className="mx-auto mt-6 h-px w-14 bg-brand-yellow"
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
           transition={{ duration: 0.6, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
@@ -81,8 +70,8 @@ export function PageHero({ title, subtitle, backgroundImage, className }: PageHe
         {/* Subtitle */}
         {subtitle && (
           <motion.p
-            className="mx-auto mt-5 max-w-xl text-base text-white/70 md:text-lg"
-            initial={{ opacity: 0, y: 16 }}
+            className="mx-auto mt-6 max-w-xl font-sans text-sm leading-relaxed text-white/60 md:text-base"
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
           >

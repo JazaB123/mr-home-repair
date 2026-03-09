@@ -47,7 +47,7 @@ export function Gallery() {
                   />
                   {/* Caption overlay */}
                   <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/70 via-black/10 to-transparent p-4">
-                    <span className="font-display text-base font-bold text-white md:text-xl">
+                    <span className="font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-white">
                       {cat.name}
                     </span>
                   </div>

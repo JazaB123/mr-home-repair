@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion, useScroll, useMotionValueEvent } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { NavLink, Link, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { MobileMenu } from './MobileMenu';
 import { MenuIcon } from '@/components/ui/icons/ServiceIcons';
+import { IMAGES } from '@/data/images';
 import { cx } from '@/lib/utils';
 
 const NAV_ITEMS = [
@@ -14,117 +15,61 @@ const NAV_ITEMS = [
   { label: 'Contact Us', path: '/contact-us' },
 ] as const;
 
-const COLLAPSE_AFTER_PX = 150;
-const EXPAND_SCROLL_BACK_PX = 80;
-
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isExpanded, setExpanded] = useState(true);
   const location = useLocation();
-  const { scrollY } = useScroll();
-  const lastScrollY = useRef(0);
-  const collapseScrollY = useRef(0);
 
   useEffect(() => {
     setMenuOpen(false);
-    setExpanded(true);
   }, [location.pathname]);
-
-  useMotionValueEvent(scrollY, 'change', (latest) => {
-    const previous = lastScrollY.current;
-    if (isExpanded && latest > previous && latest > COLLAPSE_AFTER_PX) {
-      setExpanded(false);
-      collapseScrollY.current = latest;
-    } else if (!isExpanded && latest < previous && collapseScrollY.current - latest > EXPAND_SCROLL_BACK_PX) {
-      setExpanded(true);
-    }
-    lastScrollY.current = latest;
-  });
 
   return (
     <>
-      {/* ── Desktop floating pill ── */}
-      <div className="fixed inset-x-0 top-5 z-50 hidden justify-center lg:flex">
-        <motion.nav
-          layout
-          initial={{ y: -80, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ type: 'spring', damping: 20, stiffness: 260 }}
-          whileHover={!isExpanded ? { scale: 1.08 } : {}}
-          whileTap={!isExpanded ? { scale: 0.94 } : {}}
-          onClick={() => { if (!isExpanded) setExpanded(true); }}
-          aria-label="Primary navigation"
-          className={cx(
-            'flex h-12 items-center overflow-hidden rounded-full bg-brand-black/90 shadow-lg backdrop-blur-md',
-            !isExpanded && 'w-12 cursor-pointer justify-center',
-          )}
-        >
-          <AnimatePresence mode="popLayout" initial={false}>
-            {isExpanded ? (
-              <motion.div
-                key="expanded-content"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1, transition: { delay: 0.1, duration: 0.25 } }}
-                exit={{ opacity: 0, transition: { duration: 0.15 } }}
-                className="flex items-center gap-1 px-3"
-              >
-                {/* Brand */}
-                <span className="select-none pl-2 pr-3 font-display text-sm font-bold uppercase tracking-widest text-white">
-                  Mr Home <span className="text-brand-yellow">Repair</span>
-                </span>
+      <motion.header
+        initial={{ y: -20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        className="absolute inset-x-0 top-0 z-50 flex items-center justify-between bg-transparent px-8 py-5 lg:px-14"
+      >
+        {/* Logo */}
+        <Link to="/" aria-label="Mr Home Repair – Home">
+          <img
+            src={IMAGES.logoTransparentWhite}
+            alt="Mr Home Repair"
+            className="h-16 w-auto object-contain"
+          />
+        </Link>
 
-                <div className="mr-2 h-5 w-px bg-white/20" />
+        {/* Desktop links */}
+        <nav aria-label="Primary navigation" className="hidden items-center gap-8 lg:flex">
+          {NAV_ITEMS.map((item) => (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              end={item.path === '/'}
+              className={({ isActive }) =>
+                cx(
+                  'font-sans text-[11px] font-medium uppercase tracking-[0.2em] transition-colors duration-200',
+                  isActive ? 'text-brand-yellow' : 'text-white/80 hover:text-white',
+                )
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
 
-                {/* Links */}
-                {NAV_ITEMS.map((item) => (
-                  <NavLink
-                    key={item.path}
-                    to={item.path}
-                    end={item.path === '/'}
-                    onClick={(e) => e.stopPropagation()}
-                    className={({ isActive }) =>
-                      cx(
-                        'whitespace-nowrap rounded-full px-3 py-1 font-display text-xs font-semibold uppercase tracking-wide transition-colors duration-150',
-                        isActive
-                          ? 'bg-brand-yellow text-brand-black'
-                          : 'text-white/80 hover:text-brand-yellow',
-                      )
-                    }
-                  >
-                    {item.label}
-                  </NavLink>
-                ))}
-              </motion.div>
-            ) : (
-              <motion.div
-                key="collapsed-icon"
-                initial={{ opacity: 0, scale: 0.7 }}
-                animate={{ opacity: 1, scale: 1, transition: { type: 'spring', damping: 15, stiffness: 300 } }}
-                exit={{ opacity: 0, scale: 0.7, transition: { duration: 0.15 } }}
-              >
-                <MenuIcon className="h-5 w-5 text-white" />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.nav>
-      </div>
-
-      {/* ── Mobile header ── */}
-      <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between bg-brand-black px-6 py-3 shadow-md lg:hidden">
-        <span className="font-display text-base font-bold uppercase tracking-widest text-white">
-          Mr Home <span className="text-brand-yellow">Repair</span>
-        </span>
+        {/* Mobile hamburger */}
         <button
           onClick={() => setMenuOpen(true)}
           aria-label="Open navigation menu"
           aria-expanded={menuOpen}
-          className="rounded p-2 text-white transition-colors hover:text-brand-yellow"
+          className="rounded p-2 text-white transition-colors hover:text-brand-yellow lg:hidden"
         >
           <MenuIcon className="h-6 w-6" />
         </button>
-      </header>
+      </motion.header>
 
-      {/* Mobile menu drawer */}
       <AnimatePresence>
         {menuOpen && <MobileMenu items={NAV_ITEMS} onClose={() => setMenuOpen(false)} />}
       </AnimatePresence>

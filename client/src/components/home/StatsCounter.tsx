@@ -64,12 +64,12 @@ export function StatsCounter() {
         <div className="grid grid-cols-2 gap-y-14 gap-x-8 lg:grid-cols-4">
           {STATS.map((stat, i) => (
             <div key={i} className="text-center">
-              <div className="font-display text-6xl font-bold text-brand-yellow md:text-7xl">
+              <div className="font-display text-6xl font-light text-white md:text-7xl">
                 <span data-stat={stat.value}>0</span>
-                <span>{stat.suffix}</span>
+                <span className="text-brand-yellow">{stat.suffix}</span>
               </div>
-              <div className="mx-auto mt-4 h-px w-10 bg-brand-yellow/30" />
-              <p className="mt-4 text-sm font-semibold uppercase tracking-[0.15em] text-white/50">
+              <div className="mx-auto mt-4 h-px w-10 bg-white/10" />
+              <p className="mt-4 font-sans text-xs font-medium uppercase tracking-[0.2em] text-white/40">
                 {stat.label}
               </p>
             </div>

@@ -42,7 +42,7 @@ export function MobileMenu({ items, onClose }: MobileMenuProps) {
         className="fixed inset-y-0 right-0 z-50 flex w-72 flex-col bg-white px-6 py-8 shadow-2xl"
       >
         <div className="flex items-center justify-between">
-          <span className="font-display text-lg font-bold text-brand-black">Menu</span>
+          <span className="font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-brand-black">Menu</span>
           <button
             onClick={onClose}
             aria-label="Close navigation menu"
@@ -60,7 +60,7 @@ export function MobileMenu({ items, onClose }: MobileMenuProps) {
               end={item.path === '/'}
               className={({ isActive }) =>
                 cx(
-                  'rounded-sm px-3 py-3 font-display text-base font-semibold transition-colors duration-150',
+                  'rounded-sm px-3 py-3 font-sans text-[11px] font-medium uppercase tracking-[0.2em] transition-colors duration-150',
                   isActive
                     ? 'bg-brand-yellow/10 text-brand-yellow'
                     : 'text-brand-black hover:bg-brand-gray hover:text-brand-yellow',

@@ -17,9 +17,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        // A1-ASSUMPTION: Montserrat + Inter — font not specified in PDF
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Montserrat', 'system-ui', 'sans-serif'],
+        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
       },
       fontSize: {
         '5xl': ['3rem', { lineHeight: '1.15' }],
