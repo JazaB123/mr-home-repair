@@ -62,7 +62,7 @@ export function ReviewsSlider() {
     return () => { if (intervalRef.current) clearInterval(intervalRef.current); };
   }, [next, prefersReduced]);
 
-  useEffect(() => () => tlRef.current?.kill(), []);
+  useEffect(() => { return () => { tlRef.current?.kill(); }; }, []);
 
   return (
     <section className="bg-white py-20 lg:py-28" aria-label="Client reviews">

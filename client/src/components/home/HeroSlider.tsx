@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { WebGLCanvas } from '@/components/webgl/WebGLCanvas';
-import { ChevronLeftIcon, ChevronRightIcon, ChevronDownIcon } from '@/components/ui/icons/ServiceIcons';
+import { ChevronLeftIcon, ChevronRightIcon } from '@/components/ui/icons/ServiceIcons';
 import { HERO_SLIDES } from '@/data/slides';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { mod } from '@/lib/utils';
@@ -82,7 +81,7 @@ export function HeroSlider() {
   }, [next, prefersReduced]);
 
   // Kill timeline on unmount
-  useEffect(() => () => tlRef.current?.kill(), []);
+  useEffect(() => { return () => { tlRef.current?.kill(); }; }, []);
 
   // Keyboard navigation
   useEffect(() => {

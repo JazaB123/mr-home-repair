@@ -72,7 +72,7 @@ export function OurServices() {
         const isEven = i % 2 === 1;
         return (
           <section
-            key={service.id ?? service.number}
+            key={service.number}
             className="bg-white"
             aria-label={service.title}
           >

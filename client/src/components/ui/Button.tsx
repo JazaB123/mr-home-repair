@@ -5,7 +5,7 @@ import { cx } from '@/lib/utils';
 type Variant = 'primary' | 'outline' | 'ghost';
 type Size = 'sm' | 'md' | 'lg';
 
-interface ButtonProps extends ComponentPropsWithoutRef<'button'> {
+interface ButtonProps extends Omit<ComponentPropsWithoutRef<'button'>, 'onDrag'> {
   variant?: Variant;
   size?: Size;
   as?: 'button' | 'a';
@@ -49,7 +49,7 @@ export function Button({
         className,
       )}
       disabled={disabled}
-      {...(props as React.ComponentPropsWithoutRef<'button'>)}
+      {...(props as Record<string, unknown>)}
     >
       {children}
     </motion.button>

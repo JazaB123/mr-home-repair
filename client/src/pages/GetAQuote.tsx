@@ -3,7 +3,6 @@ import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { fadeUp } from '@/animations/framer/variants';
 import { PageHero } from '@/components/ui/PageHero';
-import { IMAGES } from '@/data/images';
 import { FloatingInput } from '@/components/ui/FloatingInput';
 import { FloatingTextarea } from '@/components/ui/FloatingTextarea';
 import { Button } from '@/components/ui/Button';

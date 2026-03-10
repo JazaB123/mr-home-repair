@@ -36,9 +36,6 @@ export function ContactUs() {
     }
   };
 
-  const inputCls =
-    'w-full rounded border border-gray-200 px-4 py-3 text-sm text-brand-black outline-none transition-colors focus:border-brand-yellow focus:ring-1 focus:ring-brand-yellow';
-
   return (
     <>
       <Helmet>

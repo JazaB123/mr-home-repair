@@ -64,7 +64,7 @@ export function ImageCarousel({
     return () => { if (intervalRef.current) clearInterval(intervalRef.current); };
   }, [next, autoplay, prefersReduced]);
 
-  useEffect(() => () => tlRef.current?.kill(), []);
+  useEffect(() => { return () => { tlRef.current?.kill(); }; }, []);
 
   return (
     <div className={`relative overflow-hidden rounded-lg ${className}`}>
