@@ -16,15 +16,8 @@ export const config = {
   nodeEnv: optional('NODE_ENV', 'development'),
   isProd: optional('NODE_ENV', 'development') === 'production',
 
-  smtp: {
-    host: optional('SMTP_HOST', 'smtp.gmail.com'),
-    port: parseInt(optional('SMTP_PORT', '587'), 10),
-    secure: optional('SMTP_SECURE', 'false') === 'true',
-    user: optional('SMTP_USER', ''),
-    pass: optional('SMTP_PASS', ''),
-    from: optional('SMTP_FROM', 'Mr Home Repair <noreply@mrhomerepair.co.za>'),
-  },
-
+  resendApiKey: required('RESEND_API_KEY'),
+  emailFrom: optional('EMAIL_FROM', 'Mr Home Repair <info@mrhomerepair.co.za>'),
   contactTo: optional('CONTACT_TO', 'mrhomerepair@absamail.co.za'),
 
   corsOrigins: optional('CORS_ORIGINS', 'http://localhost:3000').split(',').map((s) => s.trim()),

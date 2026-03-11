@@ -36,7 +36,7 @@ export function Header() {
           <img
             src={IMAGES.logoTransparentWhite}
             alt="Mr Home Repair"
-            className="h-16 w-auto object-contain"
+            className="h-16 w-auto object-contain lg:h-24"
           />
         </Link>
 

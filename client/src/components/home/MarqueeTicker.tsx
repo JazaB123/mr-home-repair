@@ -1,7 +1,7 @@
 const ITEMS = [
   'Quality Renovations',
-  'Bramley · Johannesburg',
-  '20+ Years Experience',
+  'Wynberg · Johannesburg',
+  '25+ Years Experience',
   'NHBRC Registered',
   'On Time & In Budget',
   '550+ Projects Completed',

@@ -12,7 +12,7 @@ export function Home() {
         <title>Mr Home Repair – Quality Home Renovations in Johannesburg</title>
         <meta
           name="description"
-          content="Family-run construction specialists in Bramley, Johannesburg. Over 20 years of experience in home renovations, building alterations and construction projects."
+          content="Family-run construction specialists in Wynberg, Johannesburg. Over 25 years of experience in home renovations, building alterations and construction projects."
         />
       </Helmet>
 

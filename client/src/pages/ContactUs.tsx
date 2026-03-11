@@ -42,7 +42,7 @@ export function ContactUs() {
         <title>Contact Us – Mr Home Repair</title>
         <meta
           name="description"
-          content="Contact Mr Home Repair in Bramley, Johannesburg. Office: 011 887 6052. Email: mrhomerepair@absamail.co.za"
+          content="Contact Mr Home Repair in Wynberg, Johannesburg. Office: 011 887 5959. Email: mrhomerepair@absamail.co.za"
         />
       </Helmet>
 
@@ -70,7 +70,7 @@ export function ContactUs() {
               <ul className="space-y-2 text-sm text-brand-gray-mid">
                 <li>
                   <span className="font-semibold text-brand-black">Office:</span>{' '}
-                  <a href="tel:0118876052" className="hover:text-brand-yellow">011 887 6052</a>
+                  <a href="tel:0118875959" className="hover:text-brand-yellow">011 887 5959</a>
                 </li>
                 <li>
                   <span className="font-semibold text-brand-black">Cell:</span>{' '}
@@ -94,9 +94,11 @@ export function ContactUs() {
             <div>
               <h3 className="mb-4 font-display text-lg font-bold text-brand-yellow">Address</h3>
               <address className="not-italic text-sm text-brand-gray-mid">
-                81 Forest Street
+                Unit A3, Hycol Mini Units
                 <br />
-                Bramley, Johannesburg
+                10 Carey Street
+                <br />
+                Wynberg, Johannesburg
               </address>
             </div>
 

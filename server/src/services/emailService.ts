@@ -1,14 +1,7 @@
-import nodemailer from 'nodemailer';
+import { Resend } from 'resend';
 import { config } from '../config/env';
 
-const transporter = nodemailer.createTransport({
-  host: config.smtp.host,
-  port: config.smtp.port,
-  secure: config.smtp.secure,
-  auth: config.smtp.user
-    ? { user: config.smtp.user, pass: config.smtp.pass }
-    : undefined,
-});
+const resend = new Resend(config.resendApiKey);
 
 export interface ContactEmailPayload {
   name: string;
@@ -28,8 +21,8 @@ export interface QuoteEmailPayload {
 }
 
 export async function sendContactEmail(payload: ContactEmailPayload): Promise<void> {
-  await transporter.sendMail({
-    from: config.smtp.from,
+  await resend.emails.send({
+    from: config.emailFrom,
     to: config.contactTo,
     replyTo: payload.email,
     subject: `New Contact Enquiry – ${payload.name}`,
@@ -55,8 +48,8 @@ export async function sendContactEmail(payload: ContactEmailPayload): Promise<vo
 }
 
 export async function sendQuoteEmail(payload: QuoteEmailPayload): Promise<void> {
-  await transporter.sendMail({
-    from: config.smtp.from,
+  await resend.emails.send({
+    from: config.emailFrom,
     to: config.contactTo,
     replyTo: payload.email,
     subject: `New Quote Request – ${payload.serviceType} – ${payload.name}`,

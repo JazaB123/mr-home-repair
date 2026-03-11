@@ -11,7 +11,7 @@ export function WhatWeDo() {
         <SectionHeading
           eyebrow="Our Services"
           title="What We Do"
-          subtitle="Based in Bramley, we service the northern suburbs of Johannesburg"
+          subtitle="Based in Wynberg, we service the northern suburbs of Johannesburg"
         />
 
         <motion.div

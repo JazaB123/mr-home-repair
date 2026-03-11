@@ -25,7 +25,7 @@ export function Footer() {
               className="h-20 w-auto object-contain object-left"
             />
             <p className="text-sm leading-relaxed text-white/70">
-              Family-run construction specialists based in Bramley, Johannesburg. Quality
+              Family-run construction specialists based in Wynberg, Johannesburg. Quality
               guaranteed — done right the first time.
             </p>
           </div>
@@ -57,7 +57,7 @@ export function Footer() {
             <ul className="flex flex-col gap-2 text-sm text-white/70">
               <li>
                 <span className="block font-medium text-white">Office</span>
-                <a href="tel:0118876052" className="hover:text-brand-yellow">011 887 6052</a>
+                <a href="tel:0118875959" className="hover:text-brand-yellow">011 887 5959</a>
               </li>
               <li>
                 <span className="block font-medium text-white">Cell</span>
@@ -83,9 +83,11 @@ export function Footer() {
               Address
             </h3>
             <address className="not-italic text-sm text-white/70">
-              81 Forest Street
+              Unit A3, Hycol Mini Units
               <br />
-              Bramley, Johannesburg
+              10 Carey Street
+              <br />
+              Wynberg, Johannesburg
             </address>
             <h3 className="mb-2 mt-6 font-display text-sm font-semibold uppercase tracking-widest text-brand-yellow">
               Hours

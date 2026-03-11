@@ -8,7 +8,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 gsap.registerPlugin(ScrollTrigger);
 
 const STATS = [
-  { value: 20, suffix: '+', label: 'Years Experience' },
+  { value: 25, suffix: '+', label: 'Years Experience' },
   { value: 550, suffix: '+', label: 'Projects Completed' },
   { value: 100, suffix: '%', label: 'Client Satisfaction' },
   { value: 5, suffix: '★', label: 'Star Rating' },
@@ -85,7 +85,7 @@ export function WhyChooseUs() {
             </h2>
             <div className="mt-6 h-px w-12 bg-brand-yellow/50" />
             <p className="mt-6 font-sans text-sm leading-relaxed text-brand-gray-mid lg:text-base">
-              A family-run business with over 20 years in the industry. We pride ourselves
+              A family-run business with over 25 years in the industry. We pride ourselves
               on quality, attention to detail and making every client happy — getting the
               job done right, the first time.
             </p>

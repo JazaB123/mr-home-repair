@@ -13,13 +13,13 @@ export function AboutUs() {
         <title>About Us – Mr Home Repair</title>
         <meta
           name="description"
-          content="Meet the Mr Home Repair family team. Over 20 years of experience in renovations and construction in Johannesburg."
+          content="Meet the Mr Home Repair family team. Over 25 years of experience in renovations and construction in Johannesburg."
         />
       </Helmet>
 
       <PageHero
         title="About Us"
-        subtitle="A family business with over 20 years of experience in Johannesburg."
+        subtitle="A family business with over 25 years of experience in Johannesburg."
         backgroundImage="/images/thumb-interior.jpg"
       />
 
@@ -48,10 +48,10 @@ export function AboutUs() {
               <p className="mt-6 font-sans text-sm leading-relaxed text-brand-gray-mid lg:text-base">
                 We are a family-run construction business specialising in renovations and
                 alterations to residential and commercial properties. Having been in business
-                for the past 20 years, the passion for what we do has only intensified.
+                for the past 25 years, the passion for what we do has only intensified.
               </p>
               <p className="mt-4 font-sans text-sm leading-relaxed text-brand-gray-mid lg:text-base">
-                Based in Bramley, we service the northern suburbs of Johannesburg —
+                Based in Wynberg, we service the northern suburbs of Johannesburg —
                 bringing craftsmanship, honesty and a personal touch to every project.
               </p>
             </motion.div>
