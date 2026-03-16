@@ -1,6 +1,8 @@
 # Mr Home Repair – Website
 
-Full-stack marketing website for **Mr Home Repair**, a family-run construction and renovation company based in Bramley, Johannesburg.
+Business website for **Mr Home Repair**, a family-run construction and renovation company based in Bramley, Johannesburg.
+
+**Live site:** [mrhomerepair.co.za](https://mrhomerepair.co.za)
 
 ---
 
@@ -15,7 +17,21 @@ Full-stack marketing website for **Mr Home Repair**, a family-run construction a
 | WebGL | OGL (hero particle field) |
 | Routing | React Router v6 |
 | Backend | Node.js + Express + TypeScript |
-| Email | Nodemailer |
+| Email | Resend API |
+
+---
+
+## Pages
+
+| Route | Page |
+|---|---|
+| `/` | Home |
+| `/our-services` | Our Services |
+| `/gallery` | Gallery hub |
+| `/gallery/:category` | Category gallery (bathroom / exterior / interior / kitchen / entertainment) |
+| `/about-us` | About Us |
+| `/get-a-quote` | Quote Request Form |
+| `/contact-us` | Contact Us |
 
 ---
 
@@ -27,7 +43,7 @@ mr-home-repair/
 │   └── src/
 │       ├── animations/   # GSAP hooks + Framer variants
 │       ├── components/   # Layout, UI, page-specific, WebGL
-│       ├── data/         # Static data (reviews, team, gallery, images)
+│       ├── data/         # Static data (reviews, team, gallery, slides)
 │       ├── hooks/        # Custom React hooks
 │       ├── lib/          # API client + utils
 │       ├── pages/        # One file per route
@@ -39,17 +55,17 @@ mr-home-repair/
         ├── controllers/  # Route handlers
         ├── middleware/   # Error handling, rate limit, validation
         ├── routes/       # Express routers
-        └── services/     # Nodemailer email service
+        └── services/     # Resend email service
 ```
 
 ---
 
-## Getting Started
+## Local Development
 
 ### Prerequisites
 
 - Node.js 18+
-- npm 9+ (workspaces support)
+- npm 9+
 
 ### 1. Install dependencies
 
@@ -59,21 +75,17 @@ npm install
 
 ### 2. Configure the server
 
-```bash
-cp server/.env.example server/.env
-```
-
-Open `server/.env` and fill in your SMTP credentials:
+Create `server/.env`:
 
 ```env
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_USER=your-email@gmail.com
-SMTP_PASS=your-app-password
-CONTACT_TO=mrhomerepair@absamail.co.za
+PORT=5000
+NODE_ENV=development
+RESEND_API_KEY=your_resend_api_key
+CONTACT_TO=your@email.com
+CORS_ORIGINS=http://localhost:3000
+RATE_LIMIT_WINDOW_MS=900000
+RATE_LIMIT_MAX=20
 ```
-
-> **Gmail tip:** Use an [App Password](https://myaccount.google.com/apppasswords), not your regular password.
 
 ### 3. Run in development
 
@@ -87,77 +99,21 @@ npm run dev
 
 ---
 
-## Image Setup
+## Deployment
 
-All images are currently loaded from **Google Drive** using direct CDN URLs. This is fine for development, but for production you should:
+| Part | Platform |
+|---|---|
+| Frontend | KonsoleH shared hosting (`public_html/`) |
+| Backend | Railway |
+| Email | Resend (domain `mrhomerepair.co.za` verified) |
 
-1. Download each image from the Google Drive links in the PDF spec
-2. Place them in `client/public/images/`
-3. Update `client/src/data/images.ts` to use local paths instead of `driveUrl()`
-
-### Gallery photos
-
-The gallery category photo grids are currently empty (placeholder arrays). To populate them:
-
-1. Open `client/src/data/gallery.ts`
-2. Download photos from the Google Drive folders listed in the comments
-3. Add them to `client/public/images/gallery/<category>/`
-4. Create entries using the `photo()` helper
-
-```typescript
-// Example:
-photos: [
-  photo('bath-1', 'GOOGLE_DRIVE_FILE_ID', 'Bathroom renovation 1'),
-  // -- or use local path:
-  { id: 'bath-1', url: '/images/gallery/bathroom/photo1.jpg', thumbnailUrl: '/images/gallery/bathroom/photo1.jpg', alt: 'Bathroom renovation 1' },
-]
-```
-
-### Hero slider images
-
-Replace the empty `imageUrl` values in `client/src/data/slides.ts` with actual hero images.
-
----
-
-## Design Assumptions
-
-| # | Assumption | Notes |
-|---|---|---|
-| A1 | **Font:** Montserrat (headings) + Inter (body) | Not specified in PDF — change `tailwind.config.ts` + `index.html` font links |
-| A2 | **Footer:** Logo, nav, contact info, copyright | Footer section cut off in PDF |
-| A3 | **Quote form** sends to `mrhomerepair@absamail.co.za` | Configure via `CONTACT_TO` env var |
-| A4 | **Hero slider** built fresh with brand gradients | PDF said "already made" but no code provided |
-| A5 | **Gallery photos** use Google Drive URLs | Need local copies for production |
-| A6 | **Terms & Conditions** is a placeholder page | Actual legal content not provided |
-
----
-
-## Production Build
+To redeploy the frontend, build and upload the output:
 
 ```bash
-# Build both client and server
+cd client
 npm run build
-
-# Start production server (serves static client + API)
-npm start
+# Upload contents of client/dist/ to public_html/
 ```
-
-The Express server in production mode serves the built React SPA from `client/dist/` and handles all API routes under `/api/*`.
-
----
-
-## Pages
-
-| Route | Page |
-|---|---|
-| `/` | Home |
-| `/our-services` | Our Services |
-| `/gallery` | Gallery hub |
-| `/gallery/:category` | Category gallery (bathroom/exterior/interior/kitchen/entertainment) |
-| `/about-us` | About Us |
-| `/get-a-quote` | Quote Request Form |
-| `/contact-us` | Contact Us |
-| `/terms-and-conditions` | Terms & Conditions |
 
 ---
 
