@@ -7,6 +7,7 @@ import { FloatingInput } from '@/components/ui/FloatingInput';
 import { FloatingTextarea } from '@/components/ui/FloatingTextarea';
 import { Button } from '@/components/ui/Button';
 import { api } from '@/lib/api';
+import { resetQuoteTracking, trackQuoteRequest } from '@/lib/analytics';
 import type { QuoteFormData, FormStatus } from '@/types';
 
 const EMPTY: QuoteFormData = {
@@ -54,8 +55,10 @@ export function GetAQuote() {
     e.preventDefault();
     setStatus('submitting');
     setError('');
+    resetQuoteTracking();
     try {
       await api.submitQuote(form);
+      trackQuoteRequest();
       setStatus('success');
       setForm(EMPTY);
     } catch (err) {

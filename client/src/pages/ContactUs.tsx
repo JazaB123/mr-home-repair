@@ -8,6 +8,7 @@ import { FloatingInput } from '@/components/ui/FloatingInput';
 import { FloatingTextarea } from '@/components/ui/FloatingTextarea';
 import { Button } from '@/components/ui/Button';
 import { api } from '@/lib/api';
+import { trackPhoneClick } from '@/lib/analytics';
 import { IMAGES } from '@/data/images';
 import type { ContactFormData, FormStatus } from '@/types';
 
@@ -70,13 +71,13 @@ export function ContactUs() {
               <ul className="space-y-2 text-sm text-brand-gray-mid">
                 <li>
                   <span className="font-semibold text-brand-black">Office:</span>{' '}
-                  <a href="tel:0118875959" className="hover:text-brand-yellow">011 887 5959</a>
+                  <a href="tel:0118875959" onClick={() => trackPhoneClick('0118875959')} className="hover:text-brand-yellow">011 887 5959</a>
                 </li>
                 <li>
                   <span className="font-semibold text-brand-black">Cell:</span>{' '}
-                  <a href="tel:0823741485" className="hover:text-brand-yellow">082 374 1485</a>
+                  <a href="tel:0823741485" onClick={() => trackPhoneClick('0823741485')} className="hover:text-brand-yellow">082 374 1485</a>
                   {' | '}
-                  <a href="tel:0825761872" className="hover:text-brand-yellow">082 576 1872</a>
+                  <a href="tel:0825761872" onClick={() => trackPhoneClick('0825761872')} className="hover:text-brand-yellow">082 576 1872</a>
                 </li>
                 <li>
                   <span className="font-semibold text-brand-black">Email:</span>{' '}
