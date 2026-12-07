@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { IMAGES } from '@/data/images';
-import { trackPhoneClick } from '@/lib/analytics';
 
 const QUICK_LINKS = [
   { label: 'Home', path: '/' },
@@ -58,13 +57,13 @@ export function Footer() {
             <ul className="flex flex-col gap-2 text-sm text-white/70">
               <li>
                 <span className="block font-medium text-white">Office</span>
-                <a href="tel:0118875959" onClick={() => trackPhoneClick('0118875959')} className="hover:text-brand-yellow">011 887 5959</a>
+                <a href="tel:+27118875959" className="hover:text-brand-yellow">011 887 5959</a>
               </li>
               <li>
                 <span className="block font-medium text-white">Cell</span>
-                <a href="tel:0823741485" onClick={() => trackPhoneClick('0823741485')} className="hover:text-brand-yellow">082 374 1485</a>
+                <a href="tel:+27823741485" className="hover:text-brand-yellow">082 374 1485</a>
                 {' '}|{' '}
-                <a href="tel:0825761872" onClick={() => trackPhoneClick('0825761872')} className="hover:text-brand-yellow">082 576 1872</a>
+                <a href="tel:+27825761872" className="hover:text-brand-yellow">082 576 1872</a>
               </li>
               <li>
                 <span className="block font-medium text-white">Email</span>

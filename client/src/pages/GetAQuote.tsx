@@ -7,6 +7,7 @@ import { FloatingInput } from '@/components/ui/FloatingInput';
 import { FloatingTextarea } from '@/components/ui/FloatingTextarea';
 import { Button } from '@/components/ui/Button';
 import { api } from '@/lib/api';
+import { WhatsAppBlock } from '@/components/ui/WhatsApp';
 import { resetQuoteTracking, trackQuoteRequest } from '@/lib/analytics';
 import type { QuoteFormData, FormStatus } from '@/types';
 
@@ -197,12 +198,14 @@ export function GetAQuote() {
                   size="lg"
                   disabled={status === 'submitting'}
                   className="w-full"
+                  data-wa-float-avoid
                 >
                   {status === 'submitting' ? 'Sending…' : 'Submit Quote Request'}
                 </Button>
               </form>
             )}
           </motion.div>
+          <WhatsAppBlock className="mt-8" />
         </div>
       </section>
     </>
