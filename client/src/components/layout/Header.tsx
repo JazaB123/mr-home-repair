@@ -3,6 +3,7 @@ import { NavLink, Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { MobileMenu } from './MobileMenu';
 import { MenuIcon } from '@/components/ui/icons/ServiceIcons';
+import { WhatsAppHeaderButton } from '@/components/ui/WhatsApp';
 import { IMAGES } from '@/data/images';
 import { cx } from '@/lib/utils';
 
@@ -59,15 +60,18 @@ export function Header() {
           ))}
         </nav>
 
-        {/* Mobile hamburger */}
-        <button
-          onClick={() => setMenuOpen(true)}
-          aria-label="Open navigation menu"
-          aria-expanded={menuOpen}
-          className="rounded p-2 text-white transition-colors hover:text-brand-yellow lg:hidden"
-        >
-          <MenuIcon className="h-6 w-6" />
-        </button>
+        {/* Mobile: WhatsApp + hamburger */}
+        <div className="flex items-center gap-3 lg:hidden">
+          <WhatsAppHeaderButton />
+          <button
+            onClick={() => setMenuOpen(true)}
+            aria-label="Open navigation menu"
+            aria-expanded={menuOpen}
+            className="rounded p-2 text-white transition-colors hover:text-brand-yellow"
+          >
+            <MenuIcon className="h-6 w-6" />
+          </button>
+        </div>
       </motion.header>
 
       <AnimatePresence>

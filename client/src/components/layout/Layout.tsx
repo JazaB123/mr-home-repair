@@ -4,13 +4,18 @@ import { Header } from './Header';
 import { Footer } from './Footer';
 import { RouteTracker } from './RouteTracker';
 import { ScrollProgress } from '@/components/ui/ScrollProgress';
+import { WhatsAppFloatingButton } from '@/components/ui/WhatsApp';
 import { pageFade } from '@/animations/framer/variants';
+import { useOutboundClickTracking } from '@/hooks/useOutboundClickTracking';
 
 export function Layout() {
   const location = useLocation();
+  useOutboundClickTracking();
 
   return (
     <div className="flex min-h-screen flex-col">
+      {/* Exactly one tracker, outside the keyed page wrapper so it never remounts. */}
+      <RouteTracker />
       <ScrollProgress />
       <Header />
       <AnimatePresence mode="wait">
@@ -23,10 +28,10 @@ export function Layout() {
           className="flex-1"
         >
           <Outlet />
-          <RouteTracker />
         </motion.main>
       </AnimatePresence>
       <Footer />
+      <WhatsAppFloatingButton />
     </div>
   );
 }
